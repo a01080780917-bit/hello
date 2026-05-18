@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>분실물 찾기 시스템</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 지도 라이브러리 -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+</head>
+<body>
+
+<header>
+  <h1>🔍 분실물 찾기 시스템</h1>
+  <p>학교 분실물을 쉽게 등록하고 찾아보세요</p>
+</header>
+
+<section class="upload-section">
+
+  <h2>📦 분실물 등록</h2>
+
+  <input type="text" id="itemName" placeholder="분실물 이름">
+
+  <select id="category">
+    <option value="">카테고리 선택</option>
+    <option>전자기기</option>
+    <option>필기구</option>
+    <option>가방</option>
+    <option>의류</option>
+    <option>기타</option>
+  </select>
+
+  <input type="text" id="contact" placeholder="연락처 또는 이메일">
+
+  <input type="file" id="imageInput" accept="image/*">
+
+  <button onclick="getLocation()">📍 현재 위치 가져오기</button>
+
+  <div id="locationText">위치 정보 없음</div>
+
+  <div id="map"></div>
+
+  <button onclick="uploadItem()">등록하기</button>
+
+</section>
+
+<section class="items-section">
+
+  <h2>📋 등록된 분실물</h2>
+
+  <div id="itemsContainer"></div>
+
+</section>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
